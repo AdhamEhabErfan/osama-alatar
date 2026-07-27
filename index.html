@@ -257,55 +257,20 @@ AOS.init({ duration: 1000, once: true });
 
 // بيانات المنيو
 const menuData = [
-
-    // ===== Coffee =====
-    { id: 1, name: "إسبريسو", price: 18, icon: "fa-bolt" },
-    { id: 2, name: "دبل إسبريسو", price: 25, icon: "fa-bolt" },
-    { id: 3, name: "أمريكانو", price: 20, icon: "fa-mug-hot" },
-    { id: 4, name: "كابتشينو", price: 25, icon: "fa-mug-hot" },
-    { id: 5, name: "لاتيه", price: 25, icon: "fa-mug-saucer" },
-    { id: 6, name: "سبانش لاتيه", price: 30, icon: "fa-mug-saucer" },
-    { id: 7, name: "فلات وايت", price: 25, icon: "fa-mug-hot" },
-    { id: 8, name: "موكا", price: 30, icon: "fa-coffee" },
-    { id: 9, name: "كراميل ماكياتو", price: 35, icon: "fa-mug-hot" },
-    { id: 10, name: "فانيليا لاتيه", price: 35, icon: "fa-mug-hot" },
-    { id: 11, name: "بندق لاتيه", price: 35, icon: "fa-mug-hot" },
-
-    // ===== Tea =====
-    { id: 12, name: "شاي أحمر", price: 10, icon: "fa-leaf" },
-    { id: 13, name: "شاي بالنعناع", price: 10, icon: "fa-leaf" },
-    { id: 14, name: "شاي أخضر", price: 12, icon: "fa-leaf" },
-    { id: 15, name: "شاي بالحليب", price: 15, icon: "fa-leaf" },
-    { id: 16, name: "شاي كرك", price: 18, icon: "fa-leaf" },
-    { id: 17, name: "شاي ماسالا", price: 20, icon: "fa-leaf" },
-
-    // ===== Hot Chocolate =====
-    { id: 18, name: "هوت شوكليت", price: 30, icon: "fa-mug-hot" },
-    { id: 19, name: "وايت هوت شوكليت", price: 35, icon: "fa-mug-hot" },
-    { id: 20, name: "هوت شوكليت بالبندق", price: 40, icon: "fa-mug-hot" },
-    { id: 21, name: "هوت شوكليت بالكراميل", price: 40, icon: "fa-mug-hot" },
-
-    // ===== Traditional =====
-    { id: 22, name: "قهوة تركي سادة", price: 18, icon: "fa-mug-hot" },
-    { id: 23, name: "قهوة تركي مظبوط", price: 18, icon: "fa-mug-hot" },
-    { id: 24, name: "قهوة تركي زيادة", price: 20, icon: "fa-mug-hot" },
-    { id: 25, name: "نسكافيه", price: 20, icon: "fa-mug-hot" },
-    { id: 26, name: "نسكافيه 3×1", price: 18, icon: "fa-mug-hot" },
-
-    // ===== Winter Drinks =====
-    { id: 27, name: "سحلب", price: 25, icon: "fa-snowflake" },
-    { id: 28, name: "قرفة بالحليب", price: 20, icon: "fa-fire" },
-    { id: 29, name: "ينسون", price: 12, icon: "fa-leaf" },
-    { id: 30, name: "حلبة", price: 12, icon: "fa-seedling" },
-    { id: 31, name: "زنجبيل", price: 15, icon: "fa-fire" },
-    { id: 32, name: "زنجبيل بالليمون", price: 18, icon: "fa-fire" },
-
-    // ===== Premium =====
-    { id: 33, name: "سبانش لاتيه خاص", price: 40, icon: "fa-crown" },
-    { id: 34, name: "موكا ديلوكس", price: 45, icon: "fa-crown" },
-    { id: 35, name: "كراميل لاتيه ديلوكس", price: 45, icon: "fa-crown" },
-    { id: 36, name: "مشروب الموسم", price: 45, icon: "fa-star" }
-    
+    { id: 1,  name: "شاي",                        price: 10,     icon: "fa-leaf" },
+    { id: 2,  name: "قهوة تركي",                   price: 20,     icon: "fa-mug-hot" },
+    { id: 3,  name: "قهوة حليب",                   price: 30,     icon: "fa-mug-saucer" },
+    { id: 4,  name: "قهوة بندق",                   price: 40,     icon: "fa-mug-hot" },
+    { id: 5,  name: "قهوة نوتيلا بندق",            price: 50,     icon: "fa-crown" },
+    { id: 6,  name: "شاي كرك",                     price: 30,     icon: "fa-leaf" },
+    { id: 7,  name: "أعشاب (ينسون / كركديه / نعناع / شاي أخضر)", price: 10, icon: "fa-seedling" },
+    { id: 8,  name: "كوفي ميكس",                   price: 20,     icon: "fa-coffee" },
+    { id: 9,  name: "كوفي ميكس بندق",              price: 25,     icon: "fa-coffee" },
+    { id: 10, name: "كوفي ميكس شيكولاتة",          price: 25,     icon: "fa-coffee" },
+    { id: 11, name: "كوفي ميكس شيكولاتة بندق",    price: 30,     icon: "fa-coffee" },
+    { id: 12, name: "شاي بلبن",                    price: 15,     icon: "fa-leaf" },
+    { id: 13, name: "نسكافيه جاهز",               price: 20,     icon: "fa-mug-hot" },
+    { id: 14, name: "نسكافيه جاهز شيكولاتة",               price: 25,     icon: "fa-mug-hot" }
 ];
 
 let cart = [];
@@ -337,7 +302,8 @@ function updateCartUI() {
     let total = 0;
     
     itemsContainer.innerHTML = cart.map((item, index) => {
-        total += item.price;
+        const price = typeof item.price === 'number' ? item.price : 20;
+        total += price;
         return `
             <div class="cart-item">
                 <span>${item.name}</span>
